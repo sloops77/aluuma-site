@@ -19,10 +19,9 @@
   }
 }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; background: var(--bg); }
 body {
   margin: 0;
-  background: var(--bg);
   color: var(--text);
   font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
@@ -46,8 +45,11 @@ section.hero { margin-top: 1.5rem; }
   background: var(--accent); color: var(--accent-text); font-weight: 600; text-decoration: none;
 }
 .button:hover { filter: brightness(1.08); }
-ul.areas { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0.6rem; }
-ul.areas li { padding: 0.8rem 1rem; border: 1px solid var(--line); border-radius: 0.5rem; background: var(--panel); font-weight: 600; }
+ul.cards { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.75rem; }
+ul.cards.two { grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+ul.cards li { padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: 0.75rem; background: var(--panel); }
+ul.cards h3 { margin: 0 0 0.25rem; font-size: 1.0625rem; }
+ul.cards p { margin: 0; color: var(--muted); }
 section.contact { padding: 1.5rem; border-radius: 0.75rem; background: var(--panel); border: 1px solid var(--line); }
 section.contact p { margin: 0; }
 .prose h1 { font-size: clamp(1.75rem, 6vw, 2.5rem); margin-bottom: 0.75rem; }
@@ -58,3 +60,30 @@ section.contact p { margin: 0; }
 .prose .lede { font-size: 1.125rem; }
 footer.site { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; padding-top: 1.5rem; padding-bottom: 2.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9375rem; }
 footer.site a { color: var(--muted); }
+
+/* The home page's background: slow blobs of colour, like a lava lamp. Decoration only, and still when the visitor asks for less motion. */
+.groove { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.groove span { position: absolute; width: 60vmax; height: 60vmax; border-radius: 50%; opacity: 0.6; animation: drift 26s ease-in-out infinite alternate; will-change: transform; }
+.groove span:nth-child(1) { left: -22vmax; top: -26vmax; background: radial-gradient(closest-side, #ff9a3c, transparent); }
+.groove span:nth-child(2) { right: -24vmax; top: -18vmax; background: radial-gradient(closest-side, #ff5fa2, transparent); animation-duration: 31s; animation-delay: -8s; }
+.groove span:nth-child(3) { right: -30vmax; top: 34vh; background: radial-gradient(closest-side, #8f6bff, transparent); animation-duration: 37s; animation-delay: -15s; }
+.groove span:nth-child(4) { left: -28vmax; top: 48vh; background: radial-gradient(closest-side, #2ec4b6, transparent); animation-duration: 29s; animation-delay: -4s; }
+.groove span:nth-child(5) { left: 22vw; bottom: -38vmax; background: radial-gradient(closest-side, #ffd23f, transparent); animation-duration: 34s; animation-delay: -20s; }
+@keyframes drift {
+  from { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(5vmax, 3vmax) scale(1.12); }
+  to { transform: translate(-3vmax, 6vmax) scale(0.94); }
+}
+@media (prefers-color-scheme: dark) { .groove span { opacity: 0.32; } }
+@media (prefers-reduced-motion: reduce) { .groove span { animation: none; } }
+.home .lede { color: var(--text); opacity: 0.85; }
+.home .button { background: var(--text); color: var(--bg); }
+.home ul.cards li, .home section.contact {
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+  border-color: color-mix(in srgb, var(--text) 14%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.home ul.cards p { color: var(--text); opacity: 0.8; }
+.home header.site nav a, .home footer.site, .home footer.site a { color: var(--text); }
+.home footer.site { border-top-color: color-mix(in srgb, var(--text) 14%, transparent); }

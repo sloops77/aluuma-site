@@ -87,3 +87,5 @@ footer.site a { color: var(--muted); }
 .home ul.cards p { color: var(--text); opacity: 0.8; }
 .home header.site nav a, .home footer.site, .home footer.site a { color: var(--text); }
 .home footer.site { border-top-color: color-mix(in srgb, var(--text) 14%, transparent); }
+
+.where { margin: 1.25rem 0 0; font-size: 0.9375rem; font-weight: 600; letter-spacing: 0.02em; opacity: 0.8; }

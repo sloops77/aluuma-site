@@ -50,23 +50,26 @@ section.contact p { margin: 0; }
 footer.site { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; padding-top: 1.5rem; padding-bottom: 2.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9375rem; }
 footer.site a { color: var(--muted); }
 
-/* The home page's background: two slow glows, sunset orange at the top left and pink at the lower right, with the
-   dark page between them, under rows of the outline of Mount Chincogan. Decoration only, and still when the
-   visitor asks for less motion. */
-.groove { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-.groove span { position: absolute; width: 60vmax; height: 60vmax; border-radius: 50%; opacity: 0.34; animation: drift 26s ease-in-out infinite alternate; will-change: transform; }
-.groove span:nth-child(1) { left: -22vmax; top: -26vmax; background: radial-gradient(closest-side, #ff9a3c, transparent); }
-.groove span:nth-child(2) { right: -24vmax; bottom: -24vmax; background: radial-gradient(closest-side, #ff5fa2, transparent); animation-duration: 33s; animation-delay: -11s; }
-.groove::after {
-  content: ""; position: absolute; inset: 0; background-size: 20rem 12.5rem;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='200' viewBox='0 0 320 200'%3E%3Cdefs%3E%3ClinearGradient id='m' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffffff' stop-opacity='0.07'/%3E%3Cstop offset='1' stop-color='%23ffffff' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg transform='translate(0,8)'%3E%3Cpath d='M0,86.5 C19,83.3 35,80 54.4,72.7 C65.6,68.7 75.2,65.3 80.6,62 C88,56.7 96,50 110.4,40 C112.6,38.7 115.8,38 119,34.7 C128,26 137.6,14.7 147.8,4.7 C153.6,0.7 160,-0.7 167,0 C173.4,0.7 177.9,2.7 183,7.3 C195.2,19.3 206.4,30.7 220.8,42.7 C230.4,51.3 241.6,60 254.4,65.7 C272,74 294.4,81.3 320,86.5 L320,100 L0,100 Z' fill='url(%23m)'/%3E%3Cpath d='M0,86.5 C19,83.3 35,80 54.4,72.7 C65.6,68.7 75.2,65.3 80.6,62 C88,56.7 96,50 110.4,40 C112.6,38.7 115.8,38 119,34.7 C128,26 137.6,14.7 147.8,4.7 C153.6,0.7 160,-0.7 167,0 C173.4,0.7 177.9,2.7 183,7.3 C195.2,19.3 206.4,30.7 220.8,42.7 C230.4,51.3 241.6,60 254.4,65.7 C272,74 294.4,81.3 320,86.5' fill='none' stroke='%23ecebe6' stroke-opacity='0.16' stroke-width='1.25'/%3E%3C/g%3E%3Cg transform='translate(-160,108)'%3E%3Cpath d='M0,86.5 C19,83.3 35,80 54.4,72.7 C65.6,68.7 75.2,65.3 80.6,62 C88,56.7 96,50 110.4,40 C112.6,38.7 115.8,38 119,34.7 C128,26 137.6,14.7 147.8,4.7 C153.6,0.7 160,-0.7 167,0 C173.4,0.7 177.9,2.7 183,7.3 C195.2,19.3 206.4,30.7 220.8,42.7 C230.4,51.3 241.6,60 254.4,65.7 C272,74 294.4,81.3 320,86.5 L320,100 L0,100 Z' fill='url(%23m)'/%3E%3Cpath d='M0,86.5 C19,83.3 35,80 54.4,72.7 C65.6,68.7 75.2,65.3 80.6,62 C88,56.7 96,50 110.4,40 C112.6,38.7 115.8,38 119,34.7 C128,26 137.6,14.7 147.8,4.7 C153.6,0.7 160,-0.7 167,0 C173.4,0.7 177.9,2.7 183,7.3 C195.2,19.3 206.4,30.7 220.8,42.7 C230.4,51.3 241.6,60 254.4,65.7 C272,74 294.4,81.3 320,86.5' fill='none' stroke='%23ecebe6' stroke-opacity='0.16' stroke-width='1.25'/%3E%3C/g%3E%3Cg transform='translate(160,108)'%3E%3Cpath d='M0,86.5 C19,83.3 35,80 54.4,72.7 C65.6,68.7 75.2,65.3 80.6,62 C88,56.7 96,50 110.4,40 C112.6,38.7 115.8,38 119,34.7 C128,26 137.6,14.7 147.8,4.7 C153.6,0.7 160,-0.7 167,0 C173.4,0.7 177.9,2.7 183,7.3 C195.2,19.3 206.4,30.7 220.8,42.7 C230.4,51.3 241.6,60 254.4,65.7 C272,74 294.4,81.3 320,86.5 L320,100 L0,100 Z' fill='url(%23m)'/%3E%3Cpath d='M0,86.5 C19,83.3 35,80 54.4,72.7 C65.6,68.7 75.2,65.3 80.6,62 C88,56.7 96,50 110.4,40 C112.6,38.7 115.8,38 119,34.7 C128,26 137.6,14.7 147.8,4.7 C153.6,0.7 160,-0.7 167,0 C173.4,0.7 177.9,2.7 183,7.3 C195.2,19.3 206.4,30.7 220.8,42.7 C230.4,51.3 241.6,60 254.4,65.7 C272,74 294.4,81.3 320,86.5' fill='none' stroke='%23ecebe6' stroke-opacity='0.16' stroke-width='1.25'/%3E%3C/g%3E%3C/svg%3E");
+/* The home page's hero: a sunset glow rising behind a faceted mountain, modelled on Mount Chincogan. It sits at the
+   foot of the hero and scrolls away with it, centred, so the side margins stay dark. Decoration only. The glow
+   breathes slowly, and is still when the visitor asks for less motion. */
+body.home { overflow-x: hidden; overflow-x: clip; }
+.home section.hero { position: relative; padding-bottom: clamp(15rem, calc(30.6vw + 0.5rem), 24.5rem); }
+.art { position: absolute; z-index: -1; left: 50%; bottom: 0; width: 80rem; max-width: 100vw; height: 70rem; transform: translateX(-50%); overflow: hidden; pointer-events: none; }
+.art .glow {
+  position: absolute; inset: 0;
+  --sun: calc(100% - clamp(9.5rem, 23.75vw, 19rem));
+  background: radial-gradient(ellipse clamp(27rem, 46.25vw, 37rem) clamp(34rem, 52.5vw, 42rem) at 50% var(--sun),
+    rgba(255, 154, 60, 0.95) 0, rgba(255, 125, 105, 0.62) 30%, rgba(255, 95, 162, 0.36) 55%, rgba(255, 95, 162, 0) 100%);
+  transform-origin: 50% var(--sun); animation: breathe 14s ease-in-out infinite alternate; will-change: transform, opacity;
 }
-@keyframes drift {
-  from { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(5vmax, 3vmax) scale(1.12); }
-  to { transform: translate(-3vmax, 6vmax) scale(0.94); }
+.art .mountain { position: absolute; display: block; left: 50%; bottom: -1px; width: max(100%, 41.5rem); height: auto; transform: translateX(-50%); }
+.art .mountain polygon { vector-effect: non-scaling-stroke; }
+@keyframes breathe {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0.88; transform: scale(1.05); }
 }
-@media (prefers-reduced-motion: reduce) { .groove span { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .art .glow { animation: none; } }
 .home .lede { color: var(--text); opacity: 0.85; }
 .home .button { background: var(--text); color: var(--bg); }
 .home ul.cards li, .home section.contact {

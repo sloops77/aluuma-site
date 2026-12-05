@@ -11,12 +11,41 @@
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body class="home">
-  <div class="groove" aria-hidden="true"><span></span><span></span></div>
   <header class="site">
     <a class="brand" href="./">Aluuma</a>
   </header>
   <main>
     <section class="hero">
+      <div class="art" aria-hidden="true">
+        <i class="glow"></i>
+        <svg class="mountain" viewBox="0 -2 320 98" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="ridge" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#ffc8a0" stop-opacity="0"/>
+              <stop offset=".24" stop-color="#ffc8a0" stop-opacity=".7"/>
+              <stop offset=".76" stop-color="#ffc8a0" stop-opacity=".7"/>
+              <stop offset="1" stop-color="#ffc8a0" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="foot" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="0" y2="94">
+              <stop offset="0" stop-color="#141412" stop-opacity="0"/>
+              <stop offset="1" stop-color="#141412"/>
+            </linearGradient>
+          </defs>
+          <path d="M0,86.5 L80,62 L112,38 L150,3 L182,3 L222,43 L256,66 L320,86.5 L320,97 L0,97 Z" fill="#141412"/>
+          <g stroke="rgba(255,200,160,.10)" stroke-width=".6" vector-effect="non-scaling-stroke">
+            <polygon points="0,86.5 80,62 62,97 0,97" fill="#161513"/>
+            <polygon points="80,62 112,38 122,97 62,97" fill="#1c1a17"/>
+            <polygon points="112,38 150,3 166,52 122,97" fill="#23201c"/>
+            <polygon points="150,3 182,3 166,52" fill="#1a1816"/>
+            <polygon points="182,3 222,43 206,97 166,52" fill="#121211"/>
+            <polygon points="166,52 206,97 122,97" fill="#181715"/>
+            <polygon points="222,43 256,66 264,97 206,97" fill="#171614"/>
+            <polygon points="256,66 320,86.5 320,97 264,97" fill="#141412"/>
+          </g>
+          <rect x="0" y="40" width="320" height="58" fill="url(#foot)"/>
+          <path d="M0,86.5 L80,62 L112,38 L150,3 L182,3 L222,43 L256,66 L320,86.5" fill="none" stroke="url(#ridge)" stroke-width="1.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+        </svg>
+      </div>
       <h1>I turn your ideas into working products.</h1>
       <p class="lede">Product strategy, system architecture and hands-on engineering, from first idea to production.</p>
       <p><a class="button" href="mailto:hello@aluuma.com">Get in touch</a></p>

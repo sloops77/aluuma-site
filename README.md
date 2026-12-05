@@ -1,16 +1,19 @@
 # aluuma.com
 
-The public site for Aluuma: a home page, the privacy policy, the terms of use
-for Aluuma Expenses, and three pages the Intuit developer portal asks for.
+The public site for Aluuma is one home page. Under `/expenses/` are the pages
+the Intuit developer portal asks for on behalf of Aluuma Expenses, a private
+app: its privacy policy, its terms of use, and its launch, connect and
+disconnect pages. Nothing on the home page links to them, and each asks search
+engines not to list it.
 
 Plain HTML and one stylesheet. No build step, no scripts, no cookies.
 
 | Page | Address |
 |---|---|
 | Home | `/` |
-| Privacy policy | `/privacy/` |
-| Terms of use (EULA) | `/terms/` |
 | Launch URL for Aluuma Expenses | `/expenses/` |
+| Privacy policy for Aluuma Expenses | `/expenses/privacy/` |
+| Terms of use for Aluuma Expenses (EULA) | `/expenses/terms/` |
 | Connect or reconnect URL | `/expenses/connect/` |
 | Disconnect URL | `/expenses/disconnected/` |
 
